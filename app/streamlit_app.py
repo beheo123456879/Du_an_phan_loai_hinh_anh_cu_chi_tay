@@ -11,7 +11,7 @@ import cv2
 import pandas as pd
 import streamlit as st
 
-from app.predictor import GesturePredictor, draw_result
+from app.predictor import GesturePredictor, draw_result, list_models
 from app.rps_game import RPSGame
 from src.config import VI_NAMES
 from src.gradcam import overlay_cam
@@ -20,7 +20,14 @@ st.set_page_config(page_title="Nhận diện cử chỉ tay", layout="wide")
 st.title("✋ Phân loại cử chỉ tay theo thời gian thực")
 
 with st.sidebar:
-    ckpt = st.text_input("Checkpoint", "outputs/mobilenet_v2_finetune/best.pt")
+    models = list_models()
+    default = "outputs/mobilenet_v2_finetune/best.pt"
+    if models:
+        ckpt = st.selectbox("Mô hình", models, index=models.index(default) if default in models else 0)
+    else:
+        ckpt = st.text_input("Checkpoint", default)
+    if ckpt.endswith(".joblib"):
+        st.caption("Mô hình cổ điển (HOG): không có Grad-CAM.")
     mode = st.radio("Chế độ", ["Nhận diện", "Oẳn tù tì"])
     show_cam = st.checkbox("Hiển thị Grad-CAM", value=False)
     thresh = st.slider("Ngưỡng tin cậy", 0.0, 1.0, 0.6, 0.05)

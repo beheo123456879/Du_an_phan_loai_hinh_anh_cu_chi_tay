@@ -7,3 +7,7 @@ outputs/
 *.joblib
 *.npy
 .ipynb_checkpoints/
+
+# Bao cao Word (giu tren may, khong dua len GitHub)
+*.docx
+~$*

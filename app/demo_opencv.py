@@ -5,6 +5,7 @@
 Phím: q = thoát | m = đổi chế độ (nhận diện / oẳn tù tì) | g = bật/tắt Grad-CAM | SPACE = chơi
 """
 import argparse
+import sys
 import time
 
 import cv2
@@ -25,12 +26,22 @@ def main():
     predictor = GesturePredictor(args.ckpt, args.window, args.thresh)
     game = RPSGame()
     mode, show_cam = "classify", False
-    cap = cv2.VideoCapture(args.camera)
+    print("Đang mở webcam...", flush=True)
+    # Trên Windows, DirectShow mở webcam nhanh hơn MSMF mặc định; lỗi thì quay về mặc định
+    cap = cv2.VideoCapture(args.camera, cv2.CAP_DSHOW) if sys.platform == "win32" else cv2.VideoCapture(args.camera)
+    if not cap.isOpened():
+        cap = cv2.VideoCapture(args.camera)
+    if not cap.isOpened():
+        raise SystemExit(f"Không mở được webcam {args.camera}. Hãy tắt các ứng dụng khác đang dùng camera "
+                         "(Streamlit, Zoom, Teams, Camera) rồi chạy lại, hoặc thử --camera 1.")
+    print("Đã mở cửa sổ 'Hand Gesture Classification' (q = thoát, m = đổi chế độ, g = Grad-CAM). "
+          "Nếu không thấy, kiểm tra thanh taskbar.", flush=True)
     prev = time.perf_counter()
 
     while True:
         ok, frame = cap.read()
         if not ok:
+            print("Không đọc được hình từ webcam (camera đang bị ứng dụng khác dùng?).", flush=True)
             break
         frame = cv2.flip(frame, 1)
         res = predictor.process(frame, with_cam=show_cam)
