@@ -2,11 +2,13 @@ __pycache__/
 *.pyc
 .venv/
 data/
-outputs/
-*.pt
-*.joblib
-*.npy
 .ipynb_checkpoints/
+
+# outputs/: chi dua len ket qua nhe (anh, json, csv) va mo hinh nho
+outputs/hog_cache/
+outputs/hog_rf/model.joblib
+outputs/*/tb/
+*.npy
 
 # Bao cao Word (giu tren may, khong dua len GitHub)
 *.docx

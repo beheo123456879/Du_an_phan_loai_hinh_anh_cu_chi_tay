@@ -1,0 +1,97 @@
+{
+  "exp_name": "hog_knn",
+  "model": "hog_knn",
+  "strategy": "classical",
+  "augment": false,
+  "best_params": {
+    "clf__metric": "cosine",
+    "clf__n_neighbors": 11,
+    "clf__weights": "distance"
+  },
+  "cv_f1": 0.9126558751609114,
+  "train_time_s": 263.07510685920715,
+  "test": {
+    "accuracy": 0.9228329809725159,
+    "precision_macro": 0.9221866659851401,
+    "recall_macro": 0.9220453192303285,
+    "f1_macro": 0.9216630433099482,
+    "report": {
+      "call": {
+        "precision": 0.9730639730639731,
+        "recall": 0.9796610169491525,
+        "f1-score": 0.9763513513513513,
+        "support": 295.0
+      },
+      "dislike": {
+        "precision": 0.9657534246575342,
+        "recall": 0.9724137931034482,
+        "f1-score": 0.9690721649484536,
+        "support": 290.0
+      },
+      "fist": {
+        "precision": 0.9897610921501706,
+        "recall": 0.9698996655518395,
+        "f1-score": 0.9797297297297297,
+        "support": 299.0
+      },
+      "like": {
+        "precision": 0.9158249158249159,
+        "recall": 0.9784172661870504,
+        "f1-score": 0.9460869565217391,
+        "support": 278.0
+      },
+      "ok": {
+        "precision": 0.9616858237547893,
+        "recall": 0.8964285714285715,
+        "f1-score": 0.9279112754158965,
+        "support": 280.0
+      },
+      "one": {
+        "precision": 0.8777777777777778,
+        "recall": 0.8464285714285714,
+        "f1-score": 0.8618181818181818,
+        "support": 280.0
+      },
+      "palm": {
+        "precision": 0.9225352112676056,
+        "recall": 0.9458483754512635,
+        "f1-score": 0.9340463458110517,
+        "support": 277.0
+      },
+      "peace": {
+        "precision": 0.8620689655172413,
+        "recall": 0.8272058823529411,
+        "f1-score": 0.8442776735459663,
+        "support": 272.0
+      },
+      "rock": {
+        "precision": 0.8996539792387543,
+        "recall": 0.8813559322033898,
+        "f1-score": 0.8904109589041096,
+        "support": 295.0
+      },
+      "stop": {
+        "precision": 0.8537414965986394,
+        "recall": 0.9227941176470589,
+        "f1-score": 0.8869257950530035,
+        "support": 272.0
+      },
+      "accuracy": 0.9228329809725159,
+      "macro avg": {
+        "precision": 0.9221866659851401,
+        "recall": 0.9220453192303285,
+        "f1-score": 0.9216630433099482,
+        "support": 2838.0
+      },
+      "weighted avg": {
+        "precision": 0.9233089111620798,
+        "recall": 0.9228329809725159,
+        "f1-score": 0.922628471366021,
+        "support": 2838.0
+      }
+    }
+  },
+  "size_mb": 18.609022,
+  "params": null,
+  "latency_ms": 23.297334500011857
+}
